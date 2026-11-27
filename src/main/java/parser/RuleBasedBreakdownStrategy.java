@@ -1,0 +1,3 @@
+package parser;
+import model.*; import java.util.*;
+public class RuleBasedBreakdownStrategy implements BreakdownStrategy {public List<TaskRequest> breakDown(Task task){String[] parts=task.getTitle().split("(?i)\\s+and\\s+|,|;");List<TaskRequest> out=new ArrayList<>();for(String p:parts){String t=p.trim();if(!t.isEmpty()&&!t.equalsIgnoreCase(task.getTitle()))out.add(new TaskRequest(t,"Subtask for: "+task.getTitle(),"false",null,"MEDIUM"));}if(out.isEmpty()){out.add(new TaskRequest("Plan: "+task.getTitle(),"First step", "false",null,"MEDIUM"));out.add(new TaskRequest("Complete: "+task.getTitle(),"Final step","false",null,"MEDIUM"));}return out;}}

@@ -1,0 +1,3 @@
+package api;
+import exception.*; import java.util.*;
+public final class ErrorResponseFactory {private ErrorResponseFactory(){} public static ApiResponse from(ApiException e){Map<String,Object> error=new LinkedHashMap<>();error.put("code",e.getErrorCode());error.put("message",e.getMessage());if(e instanceof ValidationException)error.put("details",((ValidationException)e).getDetails());else error.put("details",List.of());return new ApiResponse(e.getStatus(),Map.of("error",error));} public static ApiResponse internal(){return from(new ApiException(500,"INTERNAL_ERROR","An unexpected error occurred"));}}

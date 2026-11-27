@@ -1,0 +1,10 @@
+package model;
+/** Raw request values are strings so the service owns validation. */
+public class TaskRequest {
+    private final String title,description,completed,dueDate,priority;
+    public TaskRequest(String title,String description,String completed,String dueDate,String priority){this.title=title;this.description=description;this.completed=completed;this.dueDate=dueDate;this.priority=priority;}
+    public String getTitle(){return title;} public String getDescription(){return description;} public String getCompleted(){return completed;}
+    public String getDueDate(){return dueDate;} public String getPriority(){return priority;}
+    public String fingerprint(){return String.join("|",safe(title),safe(description),safe(completed),safe(dueDate),safe(priority));}
+    private static String safe(String s){return s==null?"<null>":s;}
+}

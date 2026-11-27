@@ -1,0 +1,3 @@
+package parser;
+import model.*; import java.util.*;
+public class LlmBreakdownStrategy implements BreakdownStrategy {private final LlmClient client;public LlmBreakdownStrategy(LlmClient c){client=c;}public List<TaskRequest> breakDown(Task task){try{String reply=client.complete("Break this task into 2-6 actionable subtasks. Return one per line as title|description only. Task: "+task.getTitle()+". "+task.getDescription());List<TaskRequest> out=new ArrayList<>();for(String line:reply.split("\\R")){String[] p=line.split("\\|",2);if(p.length==2)out.add(new TaskRequest(p[0].trim(),p[1].trim(),"false",null,"MEDIUM"));}return out;}catch(Exception e){throw new RuntimeException("LLM breakdown failed",e);}}}
